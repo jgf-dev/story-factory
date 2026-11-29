@@ -4,7 +4,9 @@ from pathlib import Path
 
 import modal
 
-MODEL_ID = "TheDrummer/Cydonia-24B-v2"  # Any 24B uncensored/abliterated HF checkpoint
+# MODEL_ID = "TheDrummer/Cydonia-24B-v2"# Any 24B uncensored/abliterated HF checkpoint
+MODEL_ID = "TheDrummer/ministrations-8b-v1a"
+
 
 image = modal.Image.debian_slim(python_version="3.11").pip_install("vllm>=0.6.4", "huggingface_hub[hf_transfer]").env({"HF_HUB_ENABLE_HF_TRANSFER": "1"})
 
@@ -16,7 +18,7 @@ app = modal.App("novel-6stage-pipeline", image=image)
 
 @app.cls(
     gpu="L40S",  # 48GB VRAM: fits 24B in BF16/FP16 with 32K context window
-    timeout=14400,  # 4-hour ceiling for large full-novel runs
+    timeout=1800,  # 4-hour ceiling for large full-novel runs
     scaledown_window=30,
     volumes={
         "/root/.cache/huggingface": hf_cache,
