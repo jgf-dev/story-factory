@@ -27,7 +27,7 @@ app = modal.App("novel-6stage-pipeline", image=image)
 )
 class NovelPipeline:
     @modal.enter()
-    def load_model(self):
+    def load_model(self) -> None:
         from vllm import LLM
 
         self.llm = LLM(
@@ -58,7 +58,7 @@ class NovelPipeline:
         outputs = self.llm.generate(prompts, params)
         return [o.outputs.text.strip() for o in outputs]
 
-    def _save_stage(self, run_dir: Path, stage_name: str, chapters: list[dict]):
+    def _save_stage(self, run_dir: Path, stage_name: str, chapters: list[dict]) -> None:
         stage_dir = run_dir / stage_name
         stage_dir.mkdir(parents=True, exist_ok=True)
         for ch in chapters:
@@ -249,7 +249,7 @@ def main(
     title: str = "My Novel",
     input_dir: str = "./project_input",
     output_dir: str = "./project_output",
-):
+) -> None:
     in_path = Path(input_dir)
     out_path = Path(output_dir)
     out_path.mkdir(parents=True, exist_ok=True)
